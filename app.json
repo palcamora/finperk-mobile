@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "Finperk",
+    "slug": "finperk",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "finperk",
+    "platforms": ["ios", "android"],
+    "ios": {
+      "bundleIdentifier": "app.finperk.mobile"
+    },
+    "android": {
+      "package": "app.finperk.mobile"
+    }
+  }
+}

@@ -12,6 +12,16 @@ export interface Category {
   icon: string;
 }
 
+export interface BankInstitution {
+  id: string;
+  name: string;
+  bic: string;
+  countries: string[];
+  logo: string;
+  transaction_total_days: string;
+  max_access_valid_for_days: number;
+}
+
 export interface BankAccount {
   id: string;
   institution_id: string;
@@ -42,6 +52,14 @@ export interface Transaction {
   created_at: string;
 }
 
+export interface CategoryBreakdownItem {
+  category_id: string;
+  category_name: string;
+  total: number;
+  count: number;
+  percentage: number;
+}
+
 export interface Budget {
   id: string;
   category_id: string;
@@ -51,6 +69,18 @@ export interface Budget {
   period: "monthly";
   start_date: string;
   created_at: string;
+}
+
+export interface BudgetProgress {
+  budget_id: string;
+  category_name: string;
+  limit: number;
+  spent: number;
+  remaining: number;
+  percentage: number;
+  period_start: string;
+  period_end: string;
+  status: "on_track" | "warning" | "exceeded";
 }
 
 export interface Alert {
@@ -67,6 +97,18 @@ export interface Alert {
   message: string;
   is_read: boolean;
   created_at: string;
+}
+
+export interface DashboardData {
+  summary: {
+    total_balance: number;
+    monthly_income: number;
+    monthly_expenses: number;
+    monthly_savings: number;
+  };
+  recent_transactions: Transaction[];
+  spending_by_category: CategoryBreakdownItem[];
+  budget_alerts: Alert[];
 }
 
 export function formatCentsToEUR(amountCents: number, currency = "EUR"): string {

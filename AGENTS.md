@@ -11,9 +11,9 @@
    - Always use `formatCentsToEUR(cents)` for rendering and convert user inputs in euros to integer cents (`Math.round(euros * 100)`) before calling the API.
 2. **Token Storage**:
    - Store the JWT `access_token` and rotating `refresh_token` in `expo-secure-store` (never plain `AsyncStorage`).
-3. **GoCardless Deep-Link Redirect Flow**:
-   - Use custom URL scheme `finperk://accounts/callback` (via `expo-web-browser` / `Linking`) as the `redirect_url` when calling `POST /api/v1/accounts/connect` or `POST /api/v1/accounts/:id/reconnect`.
-   - Upon redirect return, invoke `POST /api/v1/accounts/complete` with the `requisition_id`.
+3. **GoCardless Deep-Link Redirect & Local Sandbox Flow**:
+   - Use custom URL scheme `finperk://accounts/callback` (via `expo-web-browser` / `Linking`) as the `redirect_uri` when calling `POST /api/v1/accounts/connect` or `POST /api/v1/accounts/:id/reconnect`.
+   - Upon redirect return (or immediately when testing against the backend's local `SANDBOXFINANCE_SFIN0000` simulator), invoke `POST /api/v1/accounts/complete` with the `requisition_id` (or callback `ref`).
 4. **Push Notifications (FCM / APNs)**:
    - After login, request notification permissions and register the native device token via `POST /api/v1/notifications/devices` (`{ token, platform: "android" | "ios" }`).
    - Before logout, unregister the token via `DELETE /api/v1/notifications/devices` so logged-out devices do not receive financial alerts.

@@ -21,11 +21,12 @@
 ## Commands
 
 ```bash
-npm start          # Start Expo dev server
-npm run android    # Launch on Android emulator/device
-npm run ios        # Launch on iOS simulator/device
-npm run typecheck  # tsc --noEmit
-npm run lint       # ESLint check
-npm run format     # Prettier format
-npm run test       # Run tests
+pnpm install        # Install dependencies with pnpm
+pnpm start          # Start Expo dev server
+pnpm run android    # Launch on Android emulator/device
+pnpm run ios        # Launch on iOS simulator/device
+pnpm run typecheck  # tsc --noEmit
+pnpm run lint       # ESLint check
+pnpm run format     # Prettier format
+pnpm run test       # Run tests
 ```

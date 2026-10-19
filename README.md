@@ -11,18 +11,18 @@ Cross-platform mobile application (iOS & Android) for **Finperk**, built with **
 ## Getting Started
 
 ```bash
-npm install
-npm start
+pnpm install
+pnpm start
 ```
 
 ## Scripts
 
 | Command | Description |
 |---------|-------------|
-| `npm start` | Start Expo development server |
-| `npm run android` | Start app on Android |
-| `npm run ios` | Start app on iOS |
-| `npm run typecheck` | Run TypeScript compiler check (`tsc --noEmit`) |
-| `npm run lint` | Run ESLint |
-| `npm run format` | Format files with Prettier |
-| `npm run test` | Run test suite |
+| `pnpm start` | Start Expo development server |
+| `pnpm run android` | Start app on Android |
+| `pnpm run ios` | Start app on iOS |
+| `pnpm run typecheck` | Run TypeScript compiler check (`tsc --noEmit`) |
+| `pnpm run lint` | Run ESLint |
+| `pnpm run format` | Format files with Prettier |
+| `pnpm run test` | Run test suite |

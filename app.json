@@ -5,6 +5,7 @@
     "version": "0.1.0",
     "orientation": "portrait",
     "scheme": "finperk",
+    "newArchEnabled": true,
     "platforms": ["ios", "android"],
     "ios": {
       "bundleIdentifier": "app.finperk.mobile"

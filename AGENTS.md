@@ -2,7 +2,7 @@
 
 ## Overview
 
-`frontend-mobile` is Finperk's cross-platform mobile application (iOS & Android) built with **React Native (0.74+) + Expo + TypeScript**. It consumes the same REST API (`/api/v1`) from `backend-api` as the web app.
+`frontend-mobile` is Finperk's cross-platform mobile application (iOS & Android) built with **React Native + Expo SDK 57 + TypeScript**. It consumes the same REST API (`/api/v1`) from `backend-api` as the web app.
 
 ## Key Rules & Conventions
 

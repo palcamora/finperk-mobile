@@ -1,3 +1,4 @@
+import { NativeModules, Platform } from "react-native";
 import type {
   Alert,
   BankAccount,
@@ -10,7 +11,38 @@ import type {
   User
 } from "../types";
 
-const API_BASE_URL = "http://localhost:8080/api/v1";
+declare const process: { env: Record<string, string | undefined> };
+
+export function getApiBaseUrl(): string {
+  const configured = process.env.EXPO_PUBLIC_API_URL?.trim();
+  if (configured) {
+    return configured.replace(/\/+$/, "");
+  }
+
+  // In Expo Go / React Native dev mode, infer the PC's LAN IP from Metro's scriptURL
+  // (e.g. "http://192.168.1.42:8081/...") so physical devices reach the host backend.
+  try {
+    const sourceCode = NativeModules?.SourceCode as
+      | { scriptURL?: string; getConstants?: () => { scriptURL?: string } }
+      | undefined;
+    const scriptURL = sourceCode?.getConstants?.()?.scriptURL ?? sourceCode?.scriptURL;
+    if (scriptURL) {
+      const match = scriptURL.match(/^https?:\/\/([^:/]+)/i);
+      const host = match?.[1];
+      if (host && host !== "localhost" && host !== "127.0.0.1") {
+        return `http://${host}:8080/api/v1`;
+      }
+    }
+  } catch {
+    // Fall back below when NativeModules is unavailable
+  }
+
+  if (Platform.OS === "android") {
+    return "http://10.0.2.2:8080/api/v1";
+  }
+
+  return "http://localhost:8080/api/v1";
+}
 
 export const DEEP_LINK_CALLBACK_URI = "finperk://accounts/callback";
 
@@ -26,7 +58,7 @@ export interface RequisitionLinkResponse {
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${API_BASE_URL}${path}`, {
+  const res = await fetch(`${getApiBaseUrl()}${path}`, {
     ...init,
     headers: {
       "Content-Type": "application/json",

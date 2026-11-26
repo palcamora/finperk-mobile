@@ -21,6 +21,13 @@ pnpm install
 pnpm start
 ```
 
+### Connecting from a Physical Device (Local Network)
+
+On a physical phone, `localhost:8080` points to the phone itself, not your PC:
+- By default in Expo Go, `frontend-mobile` automatically detects your PC's LAN IP from Metro and connects to `http://<PC_LAN_IP>:8080/api/v1`.
+- You can also set it explicitly in `frontend-mobile/.env` using `EXPO_PUBLIC_API_URL=http://<TU_IP_LOCAL>:8080/api/v1` and restart Expo with `pnpm start -c`.
+- Make sure `backend-api` is reachable on port `8080` on your local network (Docker Compose and `go run` already bind to `0.0.0.0:8080`, just ensure your OS firewall allows incoming TCP on port `8080`).
+
 ## Scripts
 
 | Command | Description |
